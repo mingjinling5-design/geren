@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mingjinling5-design — 把想法做成工具</title>
+  <meta name="description" content="AI 应用、全栈系统与自动化。三个公开项目，记录从具体问题到可用产品的完整路径。" />
+  <meta name="author" content="mingjinling5-design" />
+  <meta property="og:title" content="mingjinling5-design — 把想法做成工具" />
+  <meta property="og:description" content="从一句模糊的需求，到一个真正能跑起来的版本。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <span class="grid-lines"></span>
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="noise"></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="回到首页">
+        <span class="brand-mark">m5</span>
+        <span class="brand-name">mingjinling5-design</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <ul id="nav-list"></ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/mingjinling5-design" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero" aria-label="首屏"></section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track"></div></div>
+    <div class="stats-wrap" id="stats"></div>
+
+    <section id="projects" class="section" aria-label="项目"></section>
+    <section id="design-process" class="section band" aria-label="构建方法"></section>
+    <section id="skills" class="section" aria-label="技术栈"></section>
+    <section id="design-documentary" class="section" aria-label="项目切片"></section>
+    <section id="about" class="section" aria-label="关于"></section>
+    <section id="contact" class="contact" aria-label="联系"></section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <div class="dock" id="dock"></div>
+  <div id="modal-root"></div>
+
+  <noscript>
+    <p class="noscript">mingjinling5-design 的项目集：智能设备检修系统、易校园电费监测、今天吃啥。请启用 JavaScript 查看完整页面，或访问 <a href="https://github.com/mingjinling5-design">GitHub</a>。</p>
+  </noscript>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/editor.js"></script>
+</body>
+</html>

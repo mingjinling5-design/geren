@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560">
+ <rect width="1400" height="560" rx="20" fill="#e9eef7"/><g font-family="'Microsoft YaHei','PingFang SC',sans-serif"><text x="70" y="100" font-size="32" font-weight="700" fill="#273b64">把一个问题，接成一条可用的路径。</text><text x="70" y="147" font-size="21" fill="#5b6c88">场景先行，工具随后；在实际使用中继续验证。</text>
+ <path d="M150 295h1090" stroke="#a4b4ce" stroke-width="2"/>
+ <g fill="#f9fbfe" stroke="#bac8dc"><rect x="70" y="221" width="212" height="150" rx="18"/><rect x="332" y="221" width="212" height="150" rx="18"/><rect x="594" y="221" width="212" height="150" rx="18"/><rect x="856" y="221" width="212" height="150" rx="18"/><rect x="1118" y="221" width="212" height="150" rx="18"/></g>
+ <g fill="#3867ae" font-size="19"><text x="94" y="258">01</text><text x="356" y="258">02</text><text x="618" y="258">03</text><text x="880" y="258">04</text><text x="1142" y="258">05</text></g>
+ <g fill="#273b64" font-size="29" font-weight="600"><text x="94" y="312">找到问题</text><text x="356" y="312">拆出闭环</text><text x="618" y="312">连接系统</text><text x="880" y="312">打磨边界</text><text x="1142" y="312">验证迭代</text></g>
+ <g fill="#5b6c88" font-size="18"><text x="94" y="345">场景与任务</text><text x="356" y="345">输入与输出</text><text x="618" y="345">界面、接口、数据</text><text x="880" y="345">异常与权限</text><text x="1142" y="345">记录与反馈</text></g>
+ <path d="M1224 394v48H176v-48" fill="none" stroke="#688ca0" stroke-width="2" stroke-dasharray="6 7"/><text x="536" y="485" font-size="21" fill="#5b6c88">每次迭代，都回到最初的问题。</text></g>
+</svg>

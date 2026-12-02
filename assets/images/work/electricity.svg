@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+ <rect width="1200" height="800" fill="#152e32"/><g fill="none" stroke="#497274" opacity=".25"><path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200M0 720h1200M120 0v800M240 0v800M360 0v800M480 0v800M600 0v800M720 0v800M840 0v800M960 0v800M1080 0v800"/></g>
+ <g font-family="'Microsoft YaHei','PingFang SC',sans-serif"><text x="80" y="100" fill="#9bcac1" font-size="22">校园生活 · 数据工具</text><text x="80" y="185" fill="#edf7f2" font-size="62" font-weight="700">让每一度电，有迹可循。</text><text x="80" y="243" fill="#b8d3ce" font-size="26">易校园电费监测</text>
+ <path d="M277 418h646" stroke="#83b4a9" stroke-width="3" stroke-dasharray="8 10"/>
+ <g fill="#22464a" stroke="#5a9289"><rect x="80" y="332" width="222" height="170" rx="22"/><rect x="352" y="332" width="222" height="170" rx="22"/><rect x="624" y="332" width="222" height="170" rx="22"/><rect x="896" y="332" width="222" height="170" rx="22"/></g>
+ <g fill="#a5d6c5" font-size="19"><text x="108" y="377">01</text><text x="380" y="377">02</text><text x="652" y="377">03</text><text x="924" y="377">04</text></g>
+ <g fill="#edf7f2" font-size="34" font-weight="600"><text x="108" y="438">定时采集</text><text x="380" y="438">长期记录</text><text x="652" y="438">趋势分析</text><text x="924" y="438">提醒预警</text></g>
+ <g fill="#b8d3ce" font-size="21"><text x="108" y="476">授权信息加密</text><text x="380" y="476">用户数据隔离</text><text x="652" y="476">可视化与预测</text><text x="924" y="476">关注余额变化</text></g>
+ <text x="80" y="611" fill="#e2eee8" font-size="25">Django  /  PostgreSQL  /  ECharts  /  Docker</text><path d="M80 661h1040" stroke="#497274"/><text x="80" y="717" fill="#a9c8c1" font-size="22">项目功能结构示意 · 非运行截图 · 未展示真实用户数据</text></g>
+</svg>
