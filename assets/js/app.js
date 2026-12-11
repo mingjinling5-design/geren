@@ -41,6 +41,39 @@
     return clone(over);
   }
 
+  /**
+   * 解析导入的 content 文本，只接受纯数据格式，不执行任何代码。
+   * 支持两种写法（编辑器自身导出的第二种）：
+   *   1. 纯 JSON
+   *   2. window.SITE_CONTENT = { ... };
+   * 之前这里用 new Function 执行整段文本，导入一个恶意 .js 就能在页面里
+   * 执行任意代码；而这两种纯数据格式已经覆盖了导出的全部场景。
+   */
+  function parseImported(text) {
+    var source = String(text == null ? '' : text).trim();
+    if (!source) return null;
+
+    var direct = tryParseJson(source);
+    if (direct) return direct;
+
+    var marker = 'window.SITE_CONTENT';
+    var at = source.indexOf(marker);
+    if (at < 0) return null;
+    var rest = source.slice(at + marker.length).trim();
+    if (rest.charAt(0) !== '=') return null;
+    rest = rest.slice(1).trim();
+    if (rest.slice(-1) === ';') rest = rest.slice(0, -1).trim();
+    return tryParseJson(rest);
+  }
+
+  function tryParseJson(source) {
+    try {
+      return JSON.parse(source);
+    } catch (e) {
+      return null;
+    }
+  }
+
   function esc(value) {
     return String(value == null ? '' : value)
       .replace(/&/g, '&amp;')
@@ -995,19 +1028,7 @@
       renderAll();
     },
     importContent: function (raw) {
-      var parsed = null;
-      var text = String(raw || '');
-      try {
-        var sandbox = {};
-        new Function('window', 'var module = undefined;\n' + text + '\nreturn window.SITE_CONTENT;')(sandbox);
-        parsed = sandbox.SITE_CONTENT;
-      } catch (e) {
-        try {
-          parsed = JSON.parse(text);
-        } catch (err) {
-          return false;
-        }
-      }
+      var parsed = parseImported(String(raw || ''));
       if (!parsed || !parsed.hero) return false;
       content = merge(clone(BASE), parsed);
       writeDraft();
