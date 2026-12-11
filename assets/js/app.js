@@ -74,6 +74,14 @@
     }
   }
 
+  function safeHref(value) {
+    var href = String(value == null ? '' : value).trim();
+    if (!href || /[\u0000-\u001f\u007f]/.test(href)) return '#';
+    var scheme = /^([a-z][a-z0-9+.-]*):/i.exec(href);
+    if (scheme && !/^(https?|mailto|tel)$/i.test(scheme[1])) return '#';
+    return href;
+  }
+
   function esc(value) {
     return String(value == null ? '' : value)
       .replace(/&/g, '&amp;')
@@ -183,7 +191,7 @@
     list.innerHTML = nav
       .map(function (item) {
         return (
-          '<li><a href="' + esc(item.href) + '" data-nav>' +
+          '<li><a href="' + esc(safeHref(item.href)) + '" data-nav>' +
           esc(item.label) + '</a></li>'
         );
       })
@@ -204,7 +212,7 @@
     var sections = [];
     (content.nav || []).forEach(function (item) {
       if (!item.href || item.href.charAt(0) !== '#') return;
-      var el = document.querySelector(item.href);
+      var el = document.getElementById(item.href.slice(1));
       if (el) sections.push(el);
     });
     spyObserver = new IntersectionObserver(
@@ -303,9 +311,9 @@
       '<span class="role-text" id="role-text">' + esc(roles[0]) + '</span></p>' +
       '<p class="hero-tagline">' + esc(h.tagline) + '</p>' +
       '<div class="hero-actions">' +
-      '<a class="btn btn--ink" href="' + esc((h.primary && h.primary.href) || '#projects') + '">' +
+      '<a class="btn btn--ink" href="' + esc(safeHref((h.primary && h.primary.href) || '#projects')) + '">' +
       esc((h.primary && h.primary.label) || '看看我的项目') + icon('arrow') + '</a>' +
-      '<a class="btn btn--ghost" href="' + esc((h.secondary && h.secondary.href) || '#') + '" target="_blank" rel="noreferrer">' +
+      '<a class="btn btn--ghost" href="' + esc(safeHref((h.secondary && h.secondary.href) || '#')) + '" target="_blank" rel="noreferrer">' +
       esc((h.secondary && h.secondary.label) || 'GitHub') + icon('arrow') + '</a>' +
       '</div>' +
       (h.avatar
@@ -428,7 +436,7 @@
           '<p class="case-desc">' + esc(item.description) + '</p>' +
           '<ul class="case-points">' + points + '</ul>' +
           '<div class="case-tags">' + tags + '</div>' +
-          '<a class="case-link" href="' + esc(link.href) + '" target="_blank" rel="noreferrer">' +
+          '<a class="case-link" href="' + esc(safeHref(link.href)) + '" target="_blank" rel="noreferrer">' +
           esc(link.label) + icon('arrow') + '</a>' +
           '</div>' +
           '<figure class="case-media' + (isSvg(item.image) ? ' is-diagram' : '') + ' reveal" style="--d:80ms">' +
@@ -452,7 +460,7 @@
       '</div>' +
       '<div class="cases">' + cases + '</div>' +
       (cta
-        ? '<div class="cases-foot reveal"><a class="text-link" href="' + esc(cta.href) +
+        ? '<div class="cases-foot reveal"><a class="text-link" href="' + esc(safeHref(cta.href)) +
           '" target="_blank" rel="noreferrer">' + esc(cta.label) + icon('arrow') + '</a></div>'
         : '') +
       '</div></div></div>';
@@ -600,7 +608,7 @@
       '<div><div class="profile-name">' + esc(hero.name || '') + '</div>' +
       '<div class="profile-role">AI · 全栈 · 自动化</div></div>' +
       '</div>' +
-      '<a class="profile-link" href="' + esc((content.contact && content.contact.href) || '#') + '" target="_blank" rel="noreferrer">' +
+      '<a class="profile-link" href="' + esc(safeHref((content.contact && content.contact.href) || '#')) + '" target="_blank" rel="noreferrer">' +
       'GitHub ' + icon('arrow') + '</a>' +
       '<div class="now"><span class="now-label">NOW</span>' +
       '<span class="now-item">AI 应用与知识问答</span>' +
@@ -652,7 +660,7 @@
       '<div class="contact-body">' +
       '<p class="contact-sub reveal">' + esc(c.message || '') + '</p>' +
       '<div class="contact-actions reveal" style="--d:80ms">' +
-      '<a class="btn btn--ink" href="' + esc(href) + '" target="_blank" rel="noreferrer">' +
+      '<a class="btn btn--ink" href="' + esc(safeHref(href)) + '" target="_blank" rel="noreferrer">' +
       esc(c.linkLabel || '在 GitHub 找到我') + icon('arrow') + '</a>' +
       (hasEmail
         ? '<a class="btn btn--ghost" href="mailto:' + esc(c.email) + '">' + esc(c.title || '写邮件') + '</a>'
